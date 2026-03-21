@@ -1,1 +1,104 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七夕の短冊に願いを書いて飾るアプリ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🎋 七夕短冊 七夕の短冊に願いを書いて飾るアプリ</h1><p class="sub">tanabata-wish</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七夕ウィッシュ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(180deg,#0c0a2a 0%,#1a1050 40%,#2d1b69 100%);min-height:100vh;color:#e0d5f5;overflow-x:hidden}
+.sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.15;transform:scale(.7)}100%{opacity:1;transform:scale(1.3)}}
+.shooting-star{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;z-index:1;pointer-events:none;animation:shoot 1.5s linear forwards}
+@keyframes shoot{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-300px,200px)}}
+header{background:rgba(12,10,42,.7);backdrop-filter:blur(16px);padding:1rem;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(139,92,246,.2)}
+header h1{font-size:1.5rem;background:linear-gradient(135deg,#fbbf24,#f59e0b,#fcd34d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{font-size:.78rem;color:#a78bfa;margin-top:.2rem}
+.container{max-width:550px;margin:0 auto;padding:1rem;position:relative;z-index:2}
+.bamboo-scene{position:relative;min-height:400px;margin-bottom:1rem}
+.bamboo{position:absolute;left:50%;transform:translateX(-50%);width:8px;height:100%;background:linear-gradient(90deg,#15803d,#22c55e,#15803d);border-radius:4px;z-index:1}
+.bamboo::before,.bamboo::after{content:'';position:absolute;width:60px;height:4px;background:linear-gradient(90deg,transparent,#22c55e);top:30%;border-radius:0 4px 4px 0}
+.bamboo::before{left:4px;top:20%}
+.bamboo::after{right:4px;top:45%;transform:scaleX(-1)}
+.branch-l,.branch-r{position:absolute;top:0;width:45%;height:100%;z-index:0}
+.branch-l{left:5%}
+.branch-r{right:5%}
+.tanzaku{position:absolute;padding:.5rem .6rem;border-radius:0 0 6px 6px;font-size:.72rem;max-width:110px;word-break:break-all;line-height:1.4;text-align:center;cursor:pointer;animation:sway 3s ease-in-out infinite;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s;z-index:2}
+.tanzaku:hover{transform:scale(1.1)}
+.tanzaku::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:2px;height:8px;background:rgba(255,255,255,.3)}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.tanzaku-colors{display:flex;gap:.5rem;justify-content:center;margin-bottom:.6rem}
+.color-btn{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:all .2s}
+.color-btn:hover,.color-btn.sel{border-color:#fff;transform:scale(1.15)}
+.card{background:rgba(20,15,50,.75);backdrop-filter:blur(10px);border-radius:16px;padding:1.1rem;margin-bottom:1rem;border:1px solid rgba(139,92,246,.2)}
+.card h2{color:#fbbf24;font-size:1rem;margin-bottom:.7rem}
+label{display:block;font-size:.82rem;color:#a78bfa;margin-bottom:.3rem;font-weight:600}
+textarea{width:100%;padding:.55rem .8rem;border:1.5px solid rgba(139,92,246,.3);border-radius:10px;font-size:.88rem;background:rgba(12,10,42,.6);color:#e0d5f5;outline:none;font-family:inherit;margin-bottom:.6rem;resize:vertical;min-height:60px}
+textarea:focus{border-color:#8b5cf6}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.55rem 1.1rem;background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a1050;border:none;border-radius:10px;font-size:.88rem;cursor:pointer;transition:all .2s;font-family:inherit;font-weight:600}
+.btn:hover{transform:scale(1.03);box-shadow:0 4px 20px rgba(245,158,11,.3)}
+.btn-sm{padding:.3rem .6rem;font-size:.75rem}
+.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.wish-count{text-align:center;font-size:.8rem;color:#a78bfa;margin-bottom:.5rem}
+.hidden{display:none}
+@media(max-width:480px){.tanzaku{font-size:.65rem;max-width:90px;padding:.4rem}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<header>
+<h1>🎋 七夕ウィッシュ</h1>
+<p>願いを短冊に書いて笹に飾ろう</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>🌟 願いごとを書く</h2>
+<label>お願いごと</label>
+<textarea id="wishText" placeholder="あなたの願いを書いてください..." maxlength="60"></textarea>
+<label>短冊の色</label>
+<div class="tanzaku-colors" id="colorPicker"></div>
+<button class="btn" onclick="addWish()" style="width:100%;justify-content:center">🎋 短冊を飾る</button>
+</div>
+<div class="wish-count" id="wishCount"></div>
+<div class="bamboo-scene" id="bambooScene">
+<div class="bamboo"></div>
+<div class="branch-l" id="branchL"></div>
+<div class="branch-r" id="branchR"></div>
+</div>
+<div style="text-align:center;margin-bottom:1rem">
+<button class="btn btn-sm btn-red" onclick="clearAll()">全て消す</button>
+</div>
+</div>
+<script>
+const colors=[
+{name:'桃色',bg:'linear-gradient(135deg,#f9a8d4,#f472b6)',text:'#831843'},
+{name:'水色',bg:'linear-gradient(135deg,#93c5fd,#60a5fa)',text:'#1e3a5f'},
+{name:'黄色',bg:'linear-gradient(135deg,#fde68a,#fbbf24)',text:'#78350f'},
+{name:'緑',bg:'linear-gradient(135deg,#86efac,#4ade80)',text:'#14532d'},
+{name:'紫',bg:'linear-gradient(135deg,#c4b5fd,#a78bfa)',text:'#3b0764'},
+{name:'白',bg:'linear-gradient(135deg,#f1f5f9,#e2e8f0)',text:'#1e293b'},
+{name:'赤',bg:'linear-gradient(135deg,#fca5a5,#f87171)',text:'#7f1d1d'}
+];
+let selColor=0,wishes=JSON.parse(localStorage.getItem('tanabataWishes')||'[]');
+// Stars
+(function(){const s=document.getElementById('sky');for(let i=0;i<80;i++){const d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';const size=.5+Math.random()*2.5;d.style.width=d.style.height=size+'px';d.style.animationDelay=Math.random()*3+'s';d.style.animationDuration=(1+Math.random()*2)+'s';s.appendChild(d)}})();
+// Shooting stars
+setInterval(()=>{if(Math.random()>.6)return;const s=document.createElement('div');s.className='shooting-star';s.style.left=Math.random()*80+10+'%';s.style.top=Math.random()*30+'%';document.body.appendChild(s);setTimeout(()=>s.remove(),1500)},2000);
+// Color picker
+document.getElementById('colorPicker').innerHTML=colors.map((c,i)=>`<div class="color-btn ${i===0?'sel':''}" style="background:${c.bg}" onclick="pickColor(${i})" title="${c.name}"></div>`).join('');
+function pickColor(i){selColor=i;document.querySelectorAll('.color-btn').forEach((el,j)=>el.classList.toggle('sel',j===i))}
+function addWish(){const text=document.getElementById('wishText').value.trim();if(!text){alert('願いごとを書いてください');return}
+wishes.push({text,color:selColor,id:Date.now()});localStorage.setItem('tanabataWishes',JSON.stringify(wishes));document.getElementById('wishText').value='';renderWishes()}
+function removeWish(id){wishes=wishes.filter(w=>w.id!==id);localStorage.setItem('tanabataWishes',JSON.stringify(wishes));renderWishes()}
+function renderWishes(){document.getElementById('wishCount').textContent=wishes.length?`🎋 ${wishes.length}枚の短冊が飾られています`:'まだ短冊がありません。願いを書きましょう！';
+const scene=document.getElementById('bambooScene');const sceneH=Math.max(400,wishes.length*50+100);scene.style.minHeight=sceneH+'px';
+const left=document.getElementById('branchL');const right=document.getElementById('branchR');left.innerHTML='';right.innerHTML='';
+wishes.forEach((w,i)=>{const c=colors[w.color]||colors[0];const side=i%2===0?left:right;const top=30+((i*45)%Math.max(sceneH-80,200));const leftPos=10+Math.random()*60;
+const el=document.createElement('div');el.className='tanzaku';el.style.background=c.bg;el.style.color=c.text;el.style.top=top+'px';el.style.left=leftPos+'%';el.style.animationDelay=(Math.random()*2)+'s';el.textContent=w.text;el.title='クリックで削除';el.onclick=()=>{if(confirm('この短冊を外しますか？'))removeWish(w.id)};
+side.appendChild(el)})}
+function clearAll(){if(!wishes.length)return;if(!confirm('全ての短冊を消しますか？'))return;wishes=[];localStorage.setItem('tanabataWishes',JSON.stringify(wishes));renderWishes()}
+renderWishes()
+</script>
+</body>
+</html>
