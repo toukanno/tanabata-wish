@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結する七夕ウィッシュアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/tanabata-wish/
+
+## ライセンス
+
+[MIT License](LICENSE)
